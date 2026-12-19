@@ -1,0 +1,8 @@
+# Indexing, inline if, comparisons and filtered/nested comprehensions.
+bays = 4
+legs = [(-1, -1), (1, -1), (-1, 1), (1, 1)]
+tall = 1 if bays > 3 and not bays == 5 else 0
+frame = union([box(0.1, 0.1, 2 if tall else 1, at=(legs[k][0] + i * 2.5, legs[k][1], 0)) for i in range(bays) for k in range(4) if i < 2 or k < 2])
+slats = union([box(2.2, 0.05, 0.02, at=(i * 2.5, 0, 0.5 + j * 0.3)) for i in range(bays) for j in range(i + 1)])
+cap = box(0.4, 0.4, 0.1, at=(legs[-1][0], legs[-1][1], 2)) if tall else box(0.2, 0.2, 0.1)
+rack = frame | add(slats) | add(cap) | mat("frame", color=(0.2, 0.22, 0.24), metallic=0.8)
